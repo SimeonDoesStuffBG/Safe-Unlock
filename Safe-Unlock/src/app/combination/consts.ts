@@ -1,1 +1,1 @@
-export const rotationStep = 60;
+export const turnStep = 60;
