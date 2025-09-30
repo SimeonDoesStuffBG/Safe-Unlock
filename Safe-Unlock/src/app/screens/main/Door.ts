@@ -27,13 +27,22 @@ export class Door extends Container{
 
   public open(){
     this.doorSprite.texture = Texture.from(Door.openedTexture);
+    this.handle.alpha = 0;
+    this.doorSprite.position.x = 950;
   }
 
-  public turnHandle(turns:number=1){
-    console.log(turns);
-    const turnsDeg = turns * turnStep;
-    gsap.to(this.handle,{
+  public close(){
+    this.doorSprite.texture = Texture.from(Door.closedTexture);
+    this.doorSprite.position.x =0;
+    this.handle.alpha = 1;
+  }
+
+  public async turnHandle(turns:number=1, turnSpeed:number=1){
+    this.handle.Turns+=turns;
+    const turnsDeg = this.handle.Turns * turnStep;
+    await gsap.to(this.handle,{
       pixi:{rotation:turnsDeg},
-      duration:turns})
+      ease:"none",
+      duration:Math.abs(turns)/turnSpeed})
   }
 }
