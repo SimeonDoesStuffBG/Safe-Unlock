@@ -1,7 +1,5 @@
 import { Texture, Sprite, Container } from "pixi.js";
 import { Handle } from "./Handle";
-import { turnStep } from "../../utilities/consts";
-import gsap from "gsap";
 
 export class Door extends Container{
   private static closedTexture:string = "door.png";
@@ -55,11 +53,6 @@ export class Door extends Container{
       console.error("Turn speed cannot be 0. Turn speed set to 1");
       turnSpeed=1;
     }
-    this.handle.Turns+=turns;
-    const turnsDeg = this.handle.Turns * turnStep;
-    await gsap.to(this.handle,{
-      pixi:{rotation:turnsDeg},
-      ease:"none",
-      duration:Math.abs(turns/turnSpeed)})
+    this.handle.turn(turns,Math.abs(turns/turnSpeed));
   }
 }
