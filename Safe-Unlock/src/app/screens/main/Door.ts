@@ -38,11 +38,15 @@ export class Door extends Container{
   }
 
   public async turnHandle(turns:number=1, turnSpeed:number=1){
+    if(turnSpeed === 0){
+      console.error("Turn speed cannot be 0. Turn speed set to 1");
+      turnSpeed=1;
+    }
     this.handle.Turns+=turns;
     const turnsDeg = this.handle.Turns * turnStep;
     await gsap.to(this.handle,{
       pixi:{rotation:turnsDeg},
       ease:"none",
-      duration:Math.abs(turns)/turnSpeed})
+      duration:Math.abs(turns/turnSpeed)})
   }
 }
