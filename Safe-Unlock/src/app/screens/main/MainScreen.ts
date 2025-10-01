@@ -19,8 +19,7 @@ export class MainScreen extends Container{
 
     this.background = new Sprite({
       texture: Texture.from("bg.png"),
-      width:screen.width,
-      height:screen.height,
+      scale: 0.35,
       interactive:true
     })
     this.addChild(this.background);
@@ -29,9 +28,8 @@ export class MainScreen extends Container{
     this.bgCenterY = this.background.height/2;
 
     this.door = new Door();
-    this.door.position.set(this.bgCenterX, this.bgCenterY);
+    this.door.position.set(this.bgCenterX+20, this.bgCenterY-20);
     this.addChild(this.door);
-
     this.resetCombination();
   }
 
@@ -67,7 +65,7 @@ export class MainScreen extends Container{
 
   private async victory(){
     const confetti = new Confetti(100);
-    confetti.position.set(this.bgCenterX, this.bgCenterY);
+    confetti.position.set(this.door.position.x, this.door.position.y);
     this.addChild(confetti);
 
     this.door.open();
@@ -80,6 +78,7 @@ export class MainScreen extends Container{
   private isCorrectDirection(turnAmount:number):boolean{
     return haveSameSign(turnAmount, combination[this.counter])
   }
+  
   public async show():Promise<void>{
     this.alpha = 1;
   }

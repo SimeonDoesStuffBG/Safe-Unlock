@@ -7,10 +7,11 @@ export class Door extends Container{
   private static closedTexture:string = "door.png";
   private static openedTexture:string = "doorOpen.png";
   private doorSprite:Sprite;
+  private openSprite:Sprite;
   private handle:Handle;
   constructor(){
     super({
-      scale:0.2
+      scale:0.35,
     });
 
     this.doorSprite = new Sprite({
@@ -18,19 +19,34 @@ export class Door extends Container{
       anchor:0.5
     })
     this.addChild(this.doorSprite);
+
+    this.openSprite = new Sprite({
+      texture:Texture.from(Door.openedTexture),
+      anchor:{
+        x:0,
+        y:0.5
+      },
+      position:{
+        x: 775,
+        y: 0,
+      },
+      alpha:0
+    })
+    this.addChild(this.openSprite);
+    
     this.handle = new Handle();
     this.addChild(this.handle);
   }
 
   public open(){
-    this.doorSprite.texture = Texture.from(Door.openedTexture);
+    this.doorSprite.alpha = 0;
+    this.openSprite.alpha = 1;
     this.handle.alpha = 0;
-    this.doorSprite.position.x = 950;
   }
 
   public close(){
-    this.doorSprite.texture = Texture.from(Door.closedTexture);
-    this.doorSprite.position.x =0;
+    this.doorSprite.alpha = 1
+    this.openSprite.alpha = 0;
     this.handle.alpha = 1;
   }
 

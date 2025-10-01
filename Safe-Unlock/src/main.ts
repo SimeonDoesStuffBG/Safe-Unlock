@@ -1,4 +1,4 @@
-import { Container, Particle, ParticleContainer, Sprite } from "pixi.js";
+import { Container, Sprite } from "pixi.js";
 import { setEngine } from "./app/getEngine";
 import { MainScreen } from "./app/screens/main/MainScreen";
 import { CreationEngine } from "./engine/engine";
@@ -21,8 +21,8 @@ setEngine(engine);
     resizeOptions: { minWidth: 768, minHeight: 1024, letterbox: false },
   });
 
-    gsap.registerPlugin(PixiPlugin)
-    PixiPlugin.registerPIXI({Container,Sprite,Particle,ParticleContainer})
+  gsap.registerPlugin(PixiPlugin)
+  PixiPlugin.registerPIXI({Container,Sprite})
 
   await engine.navigation.showScreen(MainScreen);
 })();

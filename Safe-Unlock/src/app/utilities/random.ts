@@ -20,7 +20,7 @@ export function randf({min=0,max=1}:{min?:number,max?:number}):number{
         min = helper;
     }
 
-    let diff = max - min + 1
+    let diff = max - min
     let number = Math.random();
 
     return number * diff + min;
