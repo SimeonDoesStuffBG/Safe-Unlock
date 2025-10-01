@@ -1,9 +1,11 @@
+import { Container, Particle, ParticleContainer, Sprite } from "pixi.js";
 import { setEngine } from "./app/getEngine";
 import { LoadScreen } from "./app/screens/LoadScreen";
 import { MainScreen } from "./app/screens/main/MainScreen";
 import { userSettings } from "./app/utils/userSettings";
 import { CreationEngine } from "./engine/engine";
-
+import {gsap} from "gsap";
+import PixiPlugin from "gsap/PixiPlugin";
 /**
  * Importing these modules will automatically register there plugins with the engine.
  */
@@ -23,7 +25,8 @@ setEngine(engine);
 
   // Initialize the user settings
   userSettings.init();
-
+    gsap.registerPlugin(PixiPlugin)
+    PixiPlugin.registerPIXI({Container,Sprite,Particle,ParticleContainer})
   // Show the load screen
   await engine.navigation.showScreen(LoadScreen);
   // Show the main screen once the load screen is dismissed

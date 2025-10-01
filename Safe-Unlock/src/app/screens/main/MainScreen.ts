@@ -3,19 +3,19 @@ import { Door } from "./Door";
 import { combination, crazySpin, generateCombination, generateCrazySpin } from "../../combination/combination";
 import { haveSameSign } from "../../combination/helperFuncs";
 import gsap from "gsap";
+import { Confetti } from "./Confetti";
 
 export class MainScreen extends Container{
   public static assetBundles = ['safe-unlock'];
-  public mainContainer: Container;
   private background:Sprite;
   private door:Door;
   private bgCenterX:number;
+  private bgCenterY:number;
   private counter:number = 0;
   private turns:number = 0;
+
   constructor() {
     super();
-    this.mainContainer = new Container();
-    this.addChild(this.mainContainer);
 
     this.background = new Sprite({
       texture: Texture.from("bg.png"),
@@ -26,9 +26,10 @@ export class MainScreen extends Container{
     this.addChild(this.background);
     this.background.on('pointertap', e=>this.turnHandle(e))
     this.bgCenterX = this.background.width/2;
+    this.bgCenterY = this.background.height/2;
 
     this.door = new Door();
-    this.door.position.set(this.background.width/2,this.background.height/2);
+    this.door.position.set(this.bgCenterX, this.bgCenterY);
     this.addChild(this.door);
 
     this.resetCombination();
@@ -54,21 +55,26 @@ export class MainScreen extends Container{
   }
 
   private async resetCombination(){
+    console.clear();
     this.counter = 0;
     this.turns = 0;
-    generateCombination();
     for(let turn of crazySpin){
       await this.door.turnHandle(turn,10);
     }
+    generateCombination();
     generateCrazySpin();
   }
 
   private async victory(){
-    console.log("you win");
+    const confetti = new Confetti(100);
+    confetti.position.set(this.bgCenterX, this.bgCenterY);
+    this.addChild(confetti);
+
     this.door.open();
-    await gsap.to('.app',{duration:5});
+    await gsap.to('#app',{duration:5});
     this.door.close();
     this.resetCombination();
+    this.removeChild(confetti);
   }
 
   private isCorrectDirection(turnAmount:number):boolean{

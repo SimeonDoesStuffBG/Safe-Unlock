@@ -2,7 +2,6 @@ import { Texture, Sprite, Container } from "pixi.js";
 import { Handle } from "./Handle";
 import { turnStep } from "../../combination/consts";
 import gsap from "gsap";
-import PixiPlugin from "gsap/PixiPlugin";
 
 export class Door extends Container{
   private static closedTexture:string = "door.png";
@@ -21,8 +20,6 @@ export class Door extends Container{
     this.addChild(this.doorSprite);
     this.handle = new Handle();
     this.addChild(this.handle);
-    gsap.registerPlugin(PixiPlugin)
-    PixiPlugin.registerPIXI({Container,Sprite})
   }
 
   public open(){
