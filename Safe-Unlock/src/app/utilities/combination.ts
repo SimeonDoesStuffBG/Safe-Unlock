@@ -29,15 +29,25 @@ function itemToNum(item:combinationItem):number{
         }
     }
 
+function dirStr(dir:direction):string{
+    switch(dir){
+        case direction.clockwise:
+            return "clockwise";
+        case direction.counterclockwise:
+            return "counterclockwise"
+    }
+}
+
 export let combination:number[] = [];
 export function generateCombination():void{
     let combinationItems:combinationItem[] = []
     currentDir = randi({});
     for(let i = 0; i < combinationLength; i++){
         combinationItems[i] = generateCombinationItem(currentDir);
+        console.log(`${combinationItems[i].value} ${dirStr(currentDir)}`)
         currentDir = (currentDir+1)%2;
     }
-    console.log(combinationItems);
+    
     combination = combinationItems.map(itemToNum);
 }
 export let crazySpin:number[] = [];
