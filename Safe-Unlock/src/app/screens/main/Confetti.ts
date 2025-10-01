@@ -1,7 +1,7 @@
 import { Container, Sprite, Texture } from "pixi.js";
-import { randf } from "../../combination/random";
+import { randf } from "../../utilities/random";
 import gsap from "gsap";
-import { pointInCircle } from "../../combination/helperFuncs";
+import { pointInCircle } from "../../utilities/helperFuncs";
 
 export class Confetti extends Container{
     private static particleDist:number = 300;

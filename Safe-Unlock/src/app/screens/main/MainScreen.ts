@@ -1,7 +1,7 @@
 import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
 import { Door } from "./Door";
-import { combination, crazySpin, generateCombination, generateCrazySpin } from "../../combination/combination";
-import { haveSameSign } from "../../combination/helperFuncs";
+import { combination, crazySpin, generateCombination, generateCrazySpin } from "../../utilities/combination";
+import { haveSameSign } from "../../utilities/helperFuncs";
 import gsap from "gsap";
 import { Confetti } from "./Confetti";
 

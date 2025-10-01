@@ -1,6 +1,6 @@
 import { Texture, Sprite, Container } from "pixi.js";
 import { Handle } from "./Handle";
-import { turnStep } from "../../combination/consts";
+import { turnStep } from "../../utilities/consts";
 import gsap from "gsap";
 
 export class Door extends Container{
