@@ -1,22 +1,28 @@
-import { randi } from "./random";
+import { randomInt } from "../../engine/utils/random";
 
 enum direction {
     clockwise,
     counterclockwise
 }
 const combinationLength = 3;
+const minSpins = 1;
+const maxSpins = 9;
 let currentDir: direction;
 interface combinationItem{
     value: number,
     direction:direction
 }
 
+function randomDirection(){
+    return randomInt(0,direction.counterclockwise);
+}
+
 function generateCombinationItem(direction = -1):combinationItem{
     if(direction == -1){
-        direction = randi({});
+        direction = randomDirection();
     }
 
-    const value = randi({min:1, max:9});
+    const value = randomInt(minSpins, maxSpins);
     return {value, direction} as combinationItem
 }
 
@@ -41,7 +47,7 @@ function dirStr(dir:direction):string{
 export let combination:number[] = [];
 export function generateCombination():void{
     let combinationItems:combinationItem[] = []
-    currentDir = randi({});
+    currentDir = randomDirection();
     for(let i = 0; i < combinationLength; i++){
         combinationItems[i] = generateCombinationItem(currentDir);
         console.log(`${combinationItems[i].value} ${dirStr(currentDir)}`)
@@ -53,7 +59,7 @@ export function generateCombination():void{
 export let crazySpin:number[] = [];
 export function generateCrazySpin(){
     let crazySpinItems:combinationItem[] = [];
-    const crazyLength = randi({min:4, max:8});
+    const crazyLength = randomInt(4, 8);
     for(let i = 0; i<crazyLength; i++){
         crazySpinItems[i] = generateCombinationItem();
     }

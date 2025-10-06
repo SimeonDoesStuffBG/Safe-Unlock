@@ -1,12 +1,13 @@
-import { randf } from "./random";
+import { randomFloat } from "../../engine/utils/random";
+import { maxAngle } from "./consts";
 
 export function haveSameSign(num1:number,num2:number):boolean{
     return Math.sign(num1)==Math.sign(num2);
 }
 
 export function pointInCircle(radius:number,centerX:number=0,centerY:number=0):{x:number,y:number}{
-    const distance = randf({max:radius});
-    const angle = randf({max:2*Math.PI});//2*PI in radians is 360 degrees
+    const distance = randomFloat(0,radius);
+    const angle = randomFloat(0, maxAngle);
     
     let x = centerX + distance * Math.cos(angle);
     let y = centerY + distance * Math.sin(angle);
