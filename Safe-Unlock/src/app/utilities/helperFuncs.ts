@@ -1,11 +1,7 @@
 import { randf } from "./random";
 
-export function isPositive(num:number):boolean{
-    return num>=0;
-} 
-
 export function haveSameSign(num1:number,num2:number):boolean{
-    return isPositive(num1)==isPositive(num2);
+    return Math.sign(num1)==Math.sign(num2);
 }
 
 export function pointInCircle(radius:number,centerX:number=0,centerY:number=0):{x:number,y:number}{
