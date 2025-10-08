@@ -1,6 +1,6 @@
 import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
 import { Door } from "./Door";
-import { combination, crazySpin, generateCombination, generateCrazySpin } from "../../utilities/combination";
+import { combination, generateCombination, generateCrazySpin } from "../../utilities/combination";
 import { haveSameSign } from "../../utilities/helperFuncs";
 import gsap from "gsap";
 import { Confetti } from "./Confetti";
@@ -13,7 +13,7 @@ export class MainScreen extends Container{
   private bgCenterY:number;
   private counter:number = 0;
   private turns:number = 0;
-
+  private crazySpin:number[];
   constructor() {
     super();
 
@@ -31,6 +31,7 @@ export class MainScreen extends Container{
     this.door.position.set(this.bgCenterX+20, this.bgCenterY-20);
     this.addChild(this.door);
     this.resetCombination();
+    this.crazySpin = generateCrazySpin();
   }
 
   private turnHandle(event:FederatedPointerEvent){
@@ -56,11 +57,11 @@ export class MainScreen extends Container{
     console.clear();
     this.counter = 0;
     this.turns = 0;
-    for(let turn of crazySpin){
+    for(let turn of this.crazySpin){
       await this.door.turnHandle(turn,10);
     }
     generateCombination();
-    generateCrazySpin();
+    this.crazySpin = generateCrazySpin();
   }
 
   private async victory(){

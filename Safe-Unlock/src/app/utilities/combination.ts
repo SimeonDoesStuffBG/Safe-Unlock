@@ -17,12 +17,12 @@ function randomDirection(){
     return randomInt(0,direction.counterclockwise);
 }
 
-function generateCombinationItem(direction = -1):combinationItem{
+function generateCombinationItem(minTurns:number=minSpins,maxTurns:number=maxSpins,direction = -1):combinationItem{
     if(direction == -1){
         direction = randomDirection();
     }
 
-    const value = randomInt(minSpins, maxSpins);
+    const value = randomInt(minTurns, maxTurns);
     return {value, direction} as combinationItem
 }
 
@@ -49,19 +49,19 @@ export function generateCombination():void{
     let combinationItems:combinationItem[] = []
     currentDir = randomDirection();
     for(let i = 0; i < combinationLength; i++){
-        combinationItems[i] = generateCombinationItem(currentDir);
+        combinationItems[i] = generateCombinationItem(minSpins, maxSpins, currentDir);
         console.log(`${combinationItems[i].value} ${dirStr(currentDir)}`)
         currentDir = (currentDir+1)%2;
     }
     
     combination = combinationItems.map(itemToNum);
 }
-export let crazySpin:number[] = [];
-export function generateCrazySpin(){
+
+export function generateCrazySpin():number[]{
     let crazySpinItems:combinationItem[] = [];
     const crazyLength = randomInt(4, 8);
     for(let i = 0; i<crazyLength; i++){
-        crazySpinItems[i] = generateCombinationItem();
+        crazySpinItems[i] = generateCombinationItem(9,15);
     }
-    crazySpin = crazySpinItems.map(itemToNum);
+    return crazySpinItems.map(itemToNum);
 }
