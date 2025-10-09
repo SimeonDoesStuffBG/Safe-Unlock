@@ -4,7 +4,6 @@ enum direction {
     clockwise,
     counterclockwise
 }
-const combinationLength = 3;
 const minSpins = 1;
 const maxSpins = 9;
 let currentDir: direction;
@@ -44,6 +43,7 @@ function dirStr(dir:direction):string{
     }
 }
 
+export const combinationLength = 3;
 export let combination:number[] = [];
 export function generateCombination():void{
     let combinationItems:combinationItem[] = []

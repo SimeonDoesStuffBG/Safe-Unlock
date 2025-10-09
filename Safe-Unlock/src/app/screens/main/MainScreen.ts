@@ -1,9 +1,9 @@
 import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
 import { Door } from "./Door";
-import { combination, generateCombination, generateCrazySpin } from "../../utilities/combination";
+import { combination, combinationLength, generateCombination, generateCrazySpin } from "../../utilities/combination";
 import { haveSameSign } from "../../utilities/helperFuncs";
-import gsap from "gsap";
 import { Confetti } from "./Confetti";
+import { waitFor } from "../../../engine/utils/waitFor";
 
 export class MainScreen extends Container{
   public static assetBundles = ['safe-unlock'];
@@ -47,8 +47,8 @@ export class MainScreen extends Container{
       this.turns = 0;
       this.counter++;
       
-      if(this.counter>=combination.length){
-        this.victory();
+      if(this.counter>=combinationLength){
+        waitFor(0.25).then(()=>this.victory());
       }
     }
   }
@@ -64,16 +64,18 @@ export class MainScreen extends Container{
     this.crazySpin = generateCrazySpin();
   }
 
-  private async victory(){
-    const confetti = new Confetti(100);
+  private victory(){
+    const confetti = new Confetti(150);
     confetti.position.set(this.door.position.x, this.door.position.y);
     this.addChild(confetti);
 
-    this.door.open();
-    await gsap.to('#app',{duration:5});
-    this.door.close();
-    this.resetCombination();
-    this.removeChild(confetti);
+    this.door.open(0.5)
+      .then(()=>waitFor(5))
+      .then(()=>this.door.close(0.5))
+      .then(()=>{
+        this.resetCombination();
+        this.removeChild(confetti);
+      })
   }
 
   private isCorrectDirection(turnAmount:number):boolean{
