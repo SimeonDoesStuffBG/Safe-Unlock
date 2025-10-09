@@ -1,4 +1,4 @@
-import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
+import { Container, FederatedPointerEvent, getCanvasBoundingBox, Sprite, Texture } from "pixi.js";
 import { Door } from "./Door";
 import {
   combination,
@@ -28,11 +28,14 @@ export class MainScreen extends Container {
       texture: Texture.from("bg.png"),
       scale: 0.35,
       interactive: true,
+      anchor: 0.5,
     });
-    this.addChild(this.background);
-    this.background.on("pointertap", (e) => this.turnHandle(e));
+
     this.bgCenterX = this.background.width / 2;
     this.bgCenterY = this.background.height / 2;
+    this.background.position.set(this.bgCenterX, this.bgCenterY);
+    this.addChild(this.background);
+    this.background.on("pointertap", (e) => this.turnHandle(e));
 
     this.door = new Door();
     this.door.position.set(this.bgCenterX + 20, this.bgCenterY - 20);
@@ -89,6 +92,16 @@ export class MainScreen extends Container {
 
   private isCorrectDirection(turnAmount: number): boolean {
     return haveSameSign(turnAmount, combination[this.counter]);
+  }
+
+
+  public resize(width: number, height: number) {
+    const centerX = width / 2;
+    const centerY = height / 2;
+    console.log(`y = ${height}`);
+    console.log(`x = ${width}`);
+    this.bgCenterX = centerX;
+    this.bgCenterY = centerY;
   }
 
   public async show(): Promise<void> {
