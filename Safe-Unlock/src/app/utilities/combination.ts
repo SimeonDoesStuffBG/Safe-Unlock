@@ -73,7 +73,7 @@ export function generateCrazySpin(): number[] {
   const crazySpinItems: combinationItem[] = [];
   const crazyLength = randomInt(4, 8);
   for (let i = 0; i < crazyLength; i++) {
-    crazySpinItems[i] = generateCombinationItem(9, 15);
+    crazySpinItems[i] = generateCombinationItem();
   }
   return crazySpinItems.map(itemToNum);
 }

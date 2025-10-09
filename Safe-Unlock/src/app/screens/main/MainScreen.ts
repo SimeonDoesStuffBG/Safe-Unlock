@@ -9,6 +9,7 @@ import {
 import { haveSameSign } from "../../utilities/helperFuncs";
 import { Confetti } from "./Confetti";
 import { waitFor } from "../../../engine/utils/waitFor";
+import { openAnimationLength } from "../../utilities/consts";
 
 export class MainScreen extends Container {
   public static assetBundles = ["safe-unlock"];
@@ -57,7 +58,7 @@ export class MainScreen extends Container {
           waitFor(0.25).then(() => this.victory());
         }
       }
-    });    
+    });
   }
 
   private async resetCombination() {
@@ -77,9 +78,9 @@ export class MainScreen extends Container {
     this.addChild(confetti);
 
     this.door
-      .open(0.5)
+      .open(openAnimationLength)
       .then(() => waitFor(5))
-      .then(() => this.door.close(0.5))
+      .then(() => this.door.close(openAnimationLength))
       .then(() => {
         this.resetCombination();
         this.removeChild(confetti);

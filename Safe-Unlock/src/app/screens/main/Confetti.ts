@@ -5,6 +5,10 @@ import { randomFloat } from "../../../engine/utils/random";
 
 export class Confetti extends Container {
   private static particleDist: number = 300;
+  private static minParticleLife: number = 0.5;
+  private static maxParticleLife: number = 2.5;
+  private static spawnerRadius: number = 20;
+
   private particleCount: number;
   private texture: Texture;
   constructor(particleCount: number) {
@@ -21,14 +25,17 @@ export class Confetti extends Container {
   }
 
   private instantiateParticle() {
-    const particlePos = pointInCircle(20);
+    const particlePos = pointInCircle(Confetti.spawnerRadius);
     const particle: Sprite = new Sprite({
       texture: this.texture,
       scale: 0.1,
       x: particlePos.x,
       y: particlePos.y,
     });
-    const particleLife = randomFloat(0.5, 2.5);
+    const particleLife = randomFloat(
+      Confetti.minParticleLife,
+      Confetti.maxParticleLife,
+    );
     const goalX =
       particle.x + randomFloat(-Confetti.particleDist, Confetti.particleDist);
     const goalY =
