@@ -53,6 +53,6 @@ export class Door extends Container{
       console.error("Turn speed cannot be 0. Turn speed set to 1");
       turnSpeed=1;
     }
-    this.handle.turn(turns,Math.abs(turns/turnSpeed));
+    await this.handle.turn(turns,Math.abs(turns/turnSpeed));
   }
 }

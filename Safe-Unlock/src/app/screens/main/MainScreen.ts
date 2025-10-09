@@ -30,18 +30,18 @@ export class MainScreen extends Container{
     this.door = new Door();
     this.door.position.set(this.bgCenterX+20, this.bgCenterY-20);
     this.addChild(this.door);
-    this.resetCombination();
     this.crazySpin = generateCrazySpin();
+    this.resetCombination();
   }
 
-  private turnHandle(event:FederatedPointerEvent){
+  private async turnHandle(event:FederatedPointerEvent){
     let onTheLeft = event.globalX<this.bgCenterX;
     let turnAmount:number = onTheLeft?-1:1;
     if(!this.isCorrectDirection(turnAmount)){
       this.resetCombination();
       return;
     }
-    this.door.turnHandle(turnAmount, 2);
+    await this.door.turnHandle(turnAmount, 2);
     this.turns+=turnAmount;
     if(this.turns == combination[this.counter]){
       this.turns = 0;
