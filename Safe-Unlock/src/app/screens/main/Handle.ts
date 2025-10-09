@@ -32,10 +32,10 @@ export class Handle extends Container {
     this.turns = 0;
   }
 
-  public async turn(turns: number, duration: number) {
+  public turn(turns: number, duration: number) {
     this.turns += turns;
     const turnsDeg = this.turns * turnStep;
-    await gsap.to([this.handleSprite, this.shadowSprite], {
+    return gsap.to([this.handleSprite, this.shadowSprite], {
       pixi: { rotation: turnsDeg },
       ease: "none",
       duration: duration,

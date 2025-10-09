@@ -90,11 +90,11 @@ export class Door extends Container {
     return Promise.all([showClosedDoor, hideOpenDoor]);
   }
 
-  public async turnHandle(turns: number = 1, turnSpeed: number = 1) {
+  public turnHandle(turns: number = 1, turnSpeed: number = 1) {
     if (turnSpeed === 0) {
       console.error("Turn speed cannot be 0. Turn speed set to 1");
       turnSpeed = 1;
     }
-    await this.handle.turn(turns, Math.abs(turns / turnSpeed));
+    return this.handle.turn(turns, Math.abs(turns / turnSpeed));
   }
 }

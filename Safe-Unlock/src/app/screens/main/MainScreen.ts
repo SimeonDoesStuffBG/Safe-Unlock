@@ -40,23 +40,24 @@ export class MainScreen extends Container {
     this.resetCombination();
   }
 
-  private async turnHandle(event: FederatedPointerEvent) {
+  private turnHandle(event: FederatedPointerEvent) {
     const onTheLeft = event.globalX < this.bgCenterX;
     const turnAmount: number = onTheLeft ? -1 : 1;
     if (!this.isCorrectDirection(turnAmount)) {
       this.resetCombination();
       return;
     }
-    await this.door.turnHandle(turnAmount, 2);
-    this.turns += turnAmount;
-    if (this.turns == combination[this.counter]) {
-      this.turns = 0;
-      this.counter++;
+    this.door.turnHandle(turnAmount, 2).then(() => {
+      this.turns += turnAmount;
+      if (this.turns == combination[this.counter]) {
+        this.turns = 0;
+        this.counter++;
 
-      if (this.counter >= combinationLength) {
-        waitFor(0.25).then(() => this.victory());
+        if (this.counter >= combinationLength) {
+          waitFor(0.25).then(() => this.victory());
+        }
       }
-    }
+    });    
   }
 
   private async resetCombination() {
