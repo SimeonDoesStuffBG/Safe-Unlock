@@ -1,5 +1,5 @@
 import { Container, Sprite, Texture } from "pixi.js";
-import { turnStep } from "../../utilities/consts";
+import { handleScale, shadowOffsetY, turnStep } from "../../utilities/consts";
 import gsap from "gsap";
 
 export class Handle extends Container {
@@ -8,8 +8,8 @@ export class Handle extends Container {
   private shadowSprite: Sprite;
   constructor() {
     super({
-      scale: 1.5,
-      position: { x: -90, y: 0 },
+      scale: handleScale,
+      //position: { x: -90, y: 0 },
     });
 
     this.shadowSprite = new Sprite({
@@ -17,7 +17,7 @@ export class Handle extends Container {
       anchor: 0.5,
       position: {
         x: 0,
-        y: 25,
+        y: shadowOffsetY,
       },
     });
 

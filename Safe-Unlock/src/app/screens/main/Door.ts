@@ -1,13 +1,24 @@
 import { Texture, Sprite, Container } from "pixi.js";
 import { Handle } from "./Handle";
 import gsap from "gsap";
+import { handleScale, shadowOffsetY } from "../../utilities/consts";
+import { clamp } from "../../../engine/utils/maths";
 
 export class Door extends Container {
   private static closedTexture: string = "door.png";
   private static openedTexture: string = "doorOpen.png";
   private static openShadowTexture: string = "doorOpenShadow.png";
+  private static shrunkScale: number = -0.4;
+  private static _scaleAnimationPart: number = 0.9;
+  private static get scaleAnimationPart(): number {
+    return clamp(Door._scaleAnimationPart, 0, 1);
+  }
+  private static get fadeAnimationPart(): number {
+    return 1 - Door.scaleAnimationPart;
+  }
 
   private openDoorPositionX: number = 755;
+  private handlePositionX: number = -90;
   private doorSprite: Sprite;
   private openSprite: Sprite;
   private openShadowSprite: Sprite;
@@ -32,7 +43,7 @@ export class Door extends Container {
       },
       position: {
         x: this.openDoorPositionX,
-        y: 25,
+        y: shadowOffsetY,
       },
       alpha: 0,
     });
@@ -53,41 +64,88 @@ export class Door extends Container {
     this.addChild(this.openSprite);
 
     this.handle = new Handle();
+    this.handle.position.x = this.handlePositionX;
     this.addChild(this.handle);
   }
 
   public open(animationLength: number = 1) {
-    const hideClosedDoor = gsap.to([this.doorSprite, this.handle], {
+    const scaleLength = animationLength * Door.scaleAnimationPart;
+    const fadeLength = animationLength * Door.fadeAnimationPart;
+    const openPositionX =
+      this.openDoorPositionX - (Door.shrunkScale * this.doorSprite.width) / 2;
+
+    const hideClosedDoor = gsap
+      .timeline()
+      .to([this.doorSprite], {
+        pixi: {
+          scaleX: Door.shrunkScale,
+          positionX: openPositionX,
+        },
+        duration: scaleLength,
+      })
+      .to([this.doorSprite, this.handle], {
+        pixi: {
+          alpha: 0,
+        },
+        duration: fadeLength,
+      });
+
+    const scaleHandle = gsap.to([this.handle], {
       pixi: {
-        alpha: 0,
+        scaleX: Door.shrunkScale * handleScale,
+        positionX: openPositionX,
       },
-      duration: animationLength,
+      duration: scaleLength,
     });
 
-    const showOpenDoor = gsap.to([this.openSprite, this.openShadowSprite], {
-      pixi: {
-        alpha: 1,
-      },
-      duration: animationLength,
-    });
-    return Promise.all([hideClosedDoor, showOpenDoor]);
+    const showOpenDoor = gsap
+      .to([this.openSprite, this.openShadowSprite], {
+        pixi: {
+          alpha: 1,
+        },
+        duration: fadeLength,
+      })
+      .delay(scaleLength);
+    return Promise.all([hideClosedDoor, showOpenDoor, scaleHandle]);
   }
 
   public close(animationLength: number = 1) {
-    const showClosedDoor = gsap.to([this.doorSprite, this.handle], {
-      pixi: {
-        alpha: 1,
-      },
-      duration: animationLength,
-    });
+    const scaleLength = animationLength * Door.scaleAnimationPart;
+    const fadeLength = animationLength * Door.fadeAnimationPart;
+
+    const showClosedDoor = gsap
+      .timeline()
+      .to([this.doorSprite, this.handle], {
+        pixi: {
+          alpha: 1,
+        },
+        duration: fadeLength,
+      })
+      .to([this.doorSprite], {
+        pixi: {
+          scaleX: 1,
+          positionX: 0,
+        },
+        duration: scaleLength,
+      });
+
+    const scaleHandle = gsap
+      .to([this.handle], {
+        pixi: {
+          scaleX: handleScale,
+          positionX: this.handlePositionX,
+        },
+        duration: scaleLength,
+      })
+      .delay(fadeLength);
 
     const hideOpenDoor = gsap.to([this.openSprite, this.openShadowSprite], {
       pixi: {
         alpha: 0,
       },
-      duration: animationLength,
+      duration: fadeLength,
     });
-    return Promise.all([showClosedDoor, hideOpenDoor]);
+    return Promise.all([showClosedDoor, hideOpenDoor, scaleHandle]);
   }
 
   public turnHandle(turns: number = 1, turnSpeed: number = 1) {
