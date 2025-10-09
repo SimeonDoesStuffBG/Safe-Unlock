@@ -11,14 +11,12 @@ import "pixi.js/app";
 // @ts-ignore - This is a dynamically generated file by AssetPack
 import manifest from "../manifest.json";
 
-import { CreationAudioPlugin } from "./audio/AudioPlugin";
 import { CreationNavigationPlugin } from "./navigation/NavigationPlugin";
 import { CreationResizePlugin } from "./resize/ResizePlugin";
 import { getResolution } from "./utils/getResolution";
 
 extensions.remove(ResizePlugin);
 extensions.add(CreationResizePlugin);
-extensions.add(CreationAudioPlugin);
 extensions.add(CreationNavigationPlugin);
 
 /**
