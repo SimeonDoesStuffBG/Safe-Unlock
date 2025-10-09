@@ -3,43 +3,45 @@ import gsap from "gsap";
 import { pointInCircle } from "../../utilities/helperFuncs";
 import { randomFloat } from "../../../engine/utils/random";
 
-export class Confetti extends Container{
-    private static particleDist:number = 300;
-    private particleCount: number;
-    private texture: Texture
-    constructor(particleCount:number){
-        super();
-        this.texture = Texture.from('blink.png')
-        this.particleCount = particleCount;
-        this.instantiateParticles();
+export class Confetti extends Container {
+  private static particleDist: number = 300;
+  private particleCount: number;
+  private texture: Texture;
+  constructor(particleCount: number) {
+    super();
+    this.texture = Texture.from("blink.png");
+    this.particleCount = particleCount;
+    this.instantiateParticles();
+  }
 
+  private instantiateParticles() {
+    for (let i = 0; i < this.particleCount; i++) {
+      this.instantiateParticle();
     }
+  }
 
-    private instantiateParticles(){
-        for(let i = 0; i<this.particleCount; i++){
-            this.instantiateParticle()
-        }
-    }
-    
-    private instantiateParticle(){
-            let particlePos = pointInCircle(20);
-            const particle:Sprite = new Sprite({
-                texture:this.texture,
-                scale:0.1,
-                x: particlePos.x,
-                y: particlePos.y
-            });
-            const particleLife = randomFloat(0.5,2.5);
-            const goalX = particle.x + randomFloat(-Confetti.particleDist,Confetti.particleDist);
-            const goalY = particle.y + randomFloat(-Confetti.particleDist, Confetti.particleDist);
-            gsap.to(particle, {pixi:{
-                x:goalX,
-                y:goalY,
-                alpha:0
-            },
-            duration:particleLife
-        })
-        this.addChild(particle);
+  private instantiateParticle() {
+    const particlePos = pointInCircle(20);
+    const particle: Sprite = new Sprite({
+      texture: this.texture,
+      scale: 0.1,
+      x: particlePos.x,
+      y: particlePos.y,
+    });
+    const particleLife = randomFloat(0.5, 2.5);
+    const goalX =
+      particle.x + randomFloat(-Confetti.particleDist, Confetti.particleDist);
+    const goalY =
+      particle.y + randomFloat(-Confetti.particleDist, Confetti.particleDist);
 
-    }
+    gsap.to(particle, {
+      pixi: {
+        x: goalX,
+        y: goalY,
+        alpha: 0,
+      },
+      duration: particleLife,
+    });
+    this.addChild(particle);
+  }
 }

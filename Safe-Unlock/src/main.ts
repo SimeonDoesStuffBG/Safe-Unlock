@@ -2,7 +2,7 @@ import { Container, Sprite } from "pixi.js";
 import { setEngine } from "./app/getEngine";
 import { MainScreen } from "./app/screens/main/MainScreen";
 import { CreationEngine } from "./engine/engine";
-import {gsap} from "gsap";
+import { gsap } from "gsap";
 import PixiPlugin from "gsap/PixiPlugin";
 /**
  * Importing these modules will automatically register there plugins with the engine.
@@ -21,8 +21,8 @@ setEngine(engine);
     resizeOptions: { minWidth: 768, minHeight: 1024, letterbox: false },
   });
 
-  gsap.registerPlugin(PixiPlugin)
-  PixiPlugin.registerPIXI({Container,Sprite})
+  gsap.registerPlugin(PixiPlugin);
+  PixiPlugin.registerPIXI({ Container, Sprite });
 
   await engine.navigation.showScreen(MainScreen);
 })();
