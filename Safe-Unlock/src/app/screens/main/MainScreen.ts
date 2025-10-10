@@ -1,4 +1,4 @@
-import { Container, FederatedPointerEvent, getCanvasBoundingBox, Sprite, Texture } from "pixi.js";
+import { Container, FederatedPointerEvent, Sprite, Texture } from "pixi.js";
 import { Door } from "./Door";
 import {
   combination,
@@ -15,11 +15,13 @@ export class MainScreen extends Container {
   public static assetBundles = ["safe-unlock"];
   private background: Sprite;
   private door: Door;
-  private bgCenterX: number;
-  private bgCenterY: number;
+  private centerX: number;
+  private centerY: number;
   private counter: number = 0;
   private turns: number = 0;
   private crazySpin: number[];
+  private doorOffsetX: number = 20;
+  private doorOffsetY: number = -20;
 
   constructor() {
     super();
@@ -31,21 +33,24 @@ export class MainScreen extends Container {
       anchor: 0.5,
     });
 
-    this.bgCenterX = this.background.width / 2;
-    this.bgCenterY = this.background.height / 2;
-    this.background.position.set(this.bgCenterX, this.bgCenterY);
+    this.centerX = this.background.width / 2;
+    this.centerY = this.background.height / 2;
+    this.background.position.set(this.centerX, this.centerY);
     this.addChild(this.background);
     this.background.on("pointertap", (e) => this.turnHandle(e));
 
     this.door = new Door();
-    this.door.position.set(this.bgCenterX + 20, this.bgCenterY - 20);
+    this.door.position.set(
+      this.centerX + this.doorOffsetX,
+      this.centerY + this.doorOffsetY,
+    );
     this.addChild(this.door);
     this.crazySpin = generateCrazySpin();
     this.resetCombination();
   }
 
   private turnHandle(event: FederatedPointerEvent) {
-    const onTheLeft = event.globalX < this.bgCenterX;
+    const onTheLeft = event.globalX < this.centerX;
     const turnAmount: number = onTheLeft ? -1 : 1;
     if (!this.isCorrectDirection(turnAmount)) {
       this.resetCombination();
@@ -94,14 +99,15 @@ export class MainScreen extends Container {
     return haveSameSign(turnAmount, combination[this.counter]);
   }
 
-
   public resize(width: number, height: number) {
-    const centerX = width / 2;
-    const centerY = height / 2;
-    console.log(`y = ${height}`);
-    console.log(`x = ${width}`);
-    this.bgCenterX = centerX;
-    this.bgCenterY = centerY;
+    this.centerX = width / 2;
+    this.centerY = height / 2;
+
+    this.background.position.set(this.centerX, this.centerY);
+    this.door.position.set(
+      this.centerX + this.doorOffsetX,
+      this.centerY + this.doorOffsetY,
+    );
   }
 
   public async show(): Promise<void> {
